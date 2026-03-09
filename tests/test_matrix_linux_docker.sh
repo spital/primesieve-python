@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 
+# Full run note:
+# This matrix covers 12 Linux images x 6 Python versions = 72 cases and
+# typically takes well over 1 hour to finish end-to-end.
+
 set -u
 set -o pipefail
 

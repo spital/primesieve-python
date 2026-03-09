@@ -179,7 +179,8 @@ pytest
 
 For broader validation, repo-local harnesses live in `tests/`, including
 `tests/test_matrix_linux_docker.sh`, `tests/test_matrix_freebsd_qemu.sh`,
-and the deterministic smoke check `tests/test_smoke_output.sh`.
+and the deterministic smoke check `tests/test_smoke_output.sh`. A full Linux +
+FreeBSD matrix run takes well over 1 hour.
 
 # How to do a new release
 

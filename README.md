@@ -177,6 +177,10 @@ pip install . --upgrade
 pytest
 ```
 
+For broader validation, repo-local harnesses live in `tests/`, including
+`tests/test_matrix_linux_docker.sh`, `tests/test_matrix_freebsd_qemu.sh`,
+and the deterministic smoke check `tests/test_smoke_output.sh`.
+
 # How to do a new release
 
 * You need to be a maintainer of the [primesieve-python](https://github.com/kimwalisch/primesieve-python) repo.

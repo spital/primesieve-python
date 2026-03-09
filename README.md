@@ -178,11 +178,13 @@ pytest
 ```
 
 For broader validation, repo-local harnesses live in `tests/`, including
-`tests/test_matrix_linux_docker.sh` for Python `3.9` to `3.14`,
-`tests/test_matrix_linux_docker_legacy.sh` for Python `3.5` to `3.8` on Linux
-Docker only, `tests/test_matrix_freebsd_qemu.sh` for FreeBSD with Python `3.9`
-to `3.14`, and the deterministic smoke check `tests/test_smoke_output.sh`.
-A full modern Linux + FreeBSD matrix run takes well over 1 hour.
+`tests/test_matrix_linux_docker.sh` for Linux x86_64 on Python `3.9` to `3.14`,
+`tests/test_matrix_linux_docker_arm64.sh` for Linux ARM64 on Python `3.9` to
+`3.14`, `tests/test_matrix_linux_docker_legacy.sh` for Python `3.5` to `3.8`
+on Linux Docker only, `tests/test_matrix_freebsd_qemu.sh` for FreeBSD with
+Python `3.9` to `3.14`, and the deterministic smoke check
+`tests/test_smoke_output.sh`. A full modern Linux x86_64 + ARM64 + FreeBSD run
+takes well over 1 hour.
 
 # How to do a new release
 

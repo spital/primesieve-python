@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 # Full run note:
-# This matrix boots a FreeBSD VM for each supported Python version and typically
-# takes well over 1 hour to finish end-to-end.
+# This matrix boots a FreeBSD VM for each supported Python version. A recent
+# clean unfiltered run logged in test_matrix_freebsd_qemu.sh.out took 29m43s,
+# so budget about 35 minutes for the full matrix.
 
 set -u
 set -o pipefail
@@ -15,6 +16,9 @@ FREEBSD_RELEASE="${FREEBSD_RELEASE:-15.0-RELEASE}"
 FREEBSD_FS="${FREEBSD_FS:-ufs}"
 PYTHON_VERSIONS_RAW="${PYTHON_VERSIONS:-3.9 3.10 3.11 3.12 3.13 3.14}"
 PYTHON_VERSION_FILTER="${PYTHON_VERSION_FILTER:-}"
+RECENT_FULL_RUN_DURATION="29m43s"
+RECENT_FULL_RUN_DATE="2026-03-09"
+FULL_MATRIX_BUDGET="35 minutes"
 BASE_SSH_PORT="${BASE_SSH_PORT:-10022}"
 VM_RAM_MB="${VM_RAM_MB:-2048}"
 VM_CPUS="${VM_CPUS:-2}"
@@ -138,6 +142,7 @@ main() {
   local version
 
   preflight
+  progress "Runtime warning: the recent clean unfiltered run on ${RECENT_FULL_RUN_DATE} took ${RECENT_FULL_RUN_DURATION}; budget about ${FULL_MATRIX_BUDGET} for the full matrix."
 
   normalized_versions="${PYTHON_VERSIONS_RAW//,/ }"
   read -r -a python_versions <<<"$normalized_versions"

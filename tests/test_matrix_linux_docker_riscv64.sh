@@ -2,8 +2,9 @@
 
 # Full run note:
 # This matrix uses official Python Docker images under --platform=linux/riscv64.
-# On an amd64 host it may run via emulation and a full Python 3.9-3.14 run can
-# easily take well over 1 hour.
+# On an amd64 host it may run via emulation. A recent clean unfiltered run
+# logged in test_matrix_linux_docker_riscv64.sh.out took 31m13s, so budget
+# about 40 minutes for the full matrix.
 #
 # Dependency note:
 # RISCV64 uses a dedicated Python package index for pip-installed build/runtime
@@ -20,6 +21,9 @@ SUMMARY_FILE="$LOG_ROOT/matrix-summary.tsv"
 PIP_INDEX_URL_VALUE="${PIP_INDEX_URL_OVERRIDE:-https://gitlab.com/api/v4/projects/56254198/packages/pypi/simple}"
 
 PYTHON_IMAGES=(python:3.9 python:3.10 python:3.11 python:3.12 python:3.13 python:3.14)
+RECENT_FULL_RUN_DURATION="31m13s"
+RECENT_FULL_RUN_DATE="2026-03-09"
+FULL_MATRIX_BUDGET="40 minutes"
 
 CASE_RESULTS=()
 TOTAL_CASES=0
@@ -167,6 +171,7 @@ main() {
   local image
 
   preflight
+  progress "Runtime warning: the recent clean unfiltered run on ${RECENT_FULL_RUN_DATE} took ${RECENT_FULL_RUN_DURATION}; budget about ${FULL_MATRIX_BUDGET} for the full matrix."
   for image in "${PYTHON_IMAGES[@]}"; do
     run_case "$image"
   done

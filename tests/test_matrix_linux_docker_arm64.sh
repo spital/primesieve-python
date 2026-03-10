@@ -2,8 +2,9 @@
 
 # Full run note:
 # This matrix uses official Python Docker images under --platform=linux/arm64.
-# On an amd64 host it may run via emulation and a full Python 3.9-3.14 run can
-# easily take well over 1 hour.
+# On an amd64 host it may run via emulation. A recent clean unfiltered run
+# logged in test_matrix_linux_docker_arm64.sh.out took 1h47m59s, so budget
+# about 2 hours for the full matrix.
 
 set -u
 set -o pipefail
@@ -15,6 +16,9 @@ LOG_ROOT="${MATRIX_LOG_DIR:-$REPO_ROOT/test-logs/docker-python-arm64-matrix-$(da
 SUMMARY_FILE="$LOG_ROOT/matrix-summary.tsv"
 
 PYTHON_IMAGES=(python:3.9 python:3.10 python:3.11 python:3.12 python:3.13 python:3.14)
+RECENT_FULL_RUN_DURATION="1h47m59s"
+RECENT_FULL_RUN_DATE="2026-03-09"
+FULL_MATRIX_BUDGET="2 hours"
 
 CASE_RESULTS=()
 TOTAL_CASES=0
@@ -162,6 +166,7 @@ main() {
   local image
 
   preflight
+  progress "Runtime warning: the recent clean unfiltered run on ${RECENT_FULL_RUN_DATE} took ${RECENT_FULL_RUN_DURATION}; budget about ${FULL_MATRIX_BUDGET} for the full matrix."
   for image in "${PYTHON_IMAGES[@]}"; do
     run_case "$image"
   done

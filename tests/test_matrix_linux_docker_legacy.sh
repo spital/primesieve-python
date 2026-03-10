@@ -2,9 +2,11 @@
 
 # Full run note:
 # This legacy matrix covers the official python:3.5 through python:3.8 Docker
-# images and typically finishes much faster than the modern Linux matrix.
-# Python 3.5 uses an EOL Debian base image, so this harness intentionally does
-# not rely on apt and instead uses the compiler already present in the image.
+# images. A recent clean unfiltered run logged in
+# test_matrix_linux_docker_legacy.sh.out took 2m19s, so budget about 5 minutes
+# for the full matrix. Python 3.5 uses an EOL Debian base image, so this
+# harness intentionally does not rely on apt and instead uses the compiler
+# already present in the image.
 
 set -u
 set -o pipefail
@@ -16,6 +18,9 @@ LOG_ROOT="${MATRIX_LOG_DIR:-$REPO_ROOT/test-logs/docker-python-legacy-matrix-$(d
 SUMMARY_FILE="$LOG_ROOT/matrix-summary.tsv"
 
 PYTHON_IMAGES=(python:3.5 python:3.6 python:3.7 python:3.8)
+RECENT_FULL_RUN_DURATION="2m19s"
+RECENT_FULL_RUN_DATE="2026-03-09"
+FULL_MATRIX_BUDGET="5 minutes"
 
 CASE_RESULTS=()
 TOTAL_CASES=0
@@ -169,6 +174,7 @@ main() {
   local image
 
   preflight
+  progress "Runtime warning: the recent clean unfiltered run on ${RECENT_FULL_RUN_DATE} took ${RECENT_FULL_RUN_DURATION}; budget about ${FULL_MATRIX_BUDGET} for the full matrix."
   for image in "${PYTHON_IMAGES[@]}"; do
     run_case "$image"
   done

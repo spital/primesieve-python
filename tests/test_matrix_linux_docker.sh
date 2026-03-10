@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 # Full run note:
-# This matrix covers 12 Linux images x 6 Python versions = 72 cases and
-# typically takes well over 1 hour to finish end-to-end.
+# This matrix covers 12 Linux images x 6 Python versions = 72 cases.
+# A recent clean unfiltered run logged in test_matrix_linux_docker.sh.out took
+# 1h08m10s, so budget about 75 minutes for the full matrix.
 
 set -u
 set -o pipefail
@@ -29,6 +30,9 @@ IMAGE_SPECS=(
   "ubuntu24.04|ubuntu:24.04|debian|/bin/sh"
   "ubuntu25.10|ubuntu:25.10|debian|/bin/sh"
 )
+RECENT_FULL_RUN_DURATION="1h08m10s"
+RECENT_FULL_RUN_DATE="2026-03-10"
+FULL_MATRIX_BUDGET="75 minutes"
 
 CASE_RESULTS=()
 TOTAL_CASES=0
@@ -337,6 +341,7 @@ main() {
 
   progress "Logs will be written under $LOG_ROOT"
   progress "Source repository: $REPO_DIR"
+  progress "Runtime warning: the recent clean unfiltered run on ${RECENT_FULL_RUN_DATE} took ${RECENT_FULL_RUN_DURATION}; budget about ${FULL_MATRIX_BUDGET} for the full matrix."
   progress "Images filter regex: ${image_filter:-<none>}"
   progress "Python filter regex: ${python_filter:-<none>}"
   progress "Note: FreeBSD images were removed from this Docker matrix and should be tested separately in a VM."

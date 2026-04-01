@@ -69,7 +69,8 @@ class TestPrimeSieve(unittest.TestCase):
         text = subprocess.run(
             ["python", "-c",
              "import primesieve; primesieve.print_primes(4, 24); "],
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
         )
         output = text.stdout.decode('utf-8')
         print(output)

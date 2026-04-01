@@ -1,0 +1,17 @@
+[build-system]
+requires = [
+    "setuptools>=44,<51; python_version<'3.6'",
+    "setuptools>=59,<60; python_version>='3.6' and python_version<'3.7'",
+    "setuptools>=61,<69; python_version>='3.7' and python_version<'3.8'",
+    "setuptools>=61; python_version>='3.8'",
+    "wheel",
+    "Cython>=0.29.36,<3; python_version<'3.7'",
+    "Cython>=3,<3.1; python_version>='3.7' and python_version<'3.8'",
+    "Cython>=3; python_version>='3.8'",
+    "numpy>=1.18,<1.19; python_version<'3.6'",
+    "numpy>=1.19,<1.20; python_version>='3.6' and python_version<'3.7'",
+    "numpy>=1.21,<2; python_version>='3.7' and python_version<'3.8'",
+    "numpy>=1.24,<2; python_version>='3.8' and python_version<'3.9'",
+    "numpy>=2,<3; python_version>='3.9'",
+]
+build-backend = "setuptools.build_meta"

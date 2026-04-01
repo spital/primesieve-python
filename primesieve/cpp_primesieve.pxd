@@ -31,6 +31,25 @@ cdef extern from "primesieve/iterator.hpp" namespace "primesieve":
     cdef cppclass iterator:
         iterator()
         iterator(uint64_t start, uint64_t stop_hint)
-        void jump_to(uint64_t start, uint64_t stop_hint)
+        void skipto(uint64_t start, uint64_t stop_hint)
         uint64_t next_prime()
         uint64_t prev_prime()
+
+cdef extern from *:
+    """
+    #include <stdint.h>
+    #include <primesieve.hpp>
+
+    static inline void primesieve_python_iterator_skipto(
+        primesieve::iterator& it,
+        uint64_t start,
+        uint64_t stop_hint)
+    {
+    #if PRIMESIEVE_VERSION_MAJOR >= 11
+        it.jump_to(start, stop_hint);
+    #else
+        it.skipto(start, stop_hint);
+    #endif
+    }
+    """
+    void primesieve_python_iterator_skipto(iterator& it, uint64_t start, uint64_t stop_hint) except +

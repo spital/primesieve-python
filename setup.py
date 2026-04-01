@@ -27,7 +27,6 @@ extra_compile_args = []
 if not sys.platform.startswith('win'):
     extra_compile_args.append('-std=c++11')
 extra_link_args = []
-extra_link_args.append('-lprimesieve')
 include_dirs = []
 
 # ------------- Check if compiler supports -pthread -----------------
@@ -162,14 +161,10 @@ if is_numpy_installed():
         ))
 
 # --------------------- Parallel build -------------------------------
-# https://stackoverflow.com/a/55670555
-
-try:
-    from numpy.distutils.ccompiler import CCompiler_compile
-    import distutils.ccompiler
-    distutils.ccompiler.CCompiler.compile = CCompiler_compile
-except ImportError:
-    print("Numpy not found, parallel compile not available.")
+#
+# The old numpy.distutils monkeypatch used here is only an optimization for
+# parallel compilation. On current setuptools it breaks Python 3.9-3.11 builds
+# before compilation starts, so keep the standard setuptools build path.
 
 # --------------------- Build ---------------------------------------
 
@@ -193,6 +188,7 @@ setup(
     maintainer='Shlomi Fish',
     maintainer_email='shlomif@cpan.org',
     license='MIT',
+    python_requires='>=3.5',
     packages=['primesieve', 'primesieve.numpy'],
     ext_modules=ext_modules,
     classifiers=[
@@ -205,6 +201,8 @@ setup(
         'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
     ],
     # test_suite='tests/test_primesieve.py',
 )

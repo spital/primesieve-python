@@ -22,7 +22,7 @@ cdef extern from 'errno.h':
 cdef c_to_numpy_array(void* ptr, np.npy_intp N, int t):
     """Bind C array allocated using malloc to NumPy ndarray"""
     cdef np.ndarray[np.int64_t, ndim=1] arr = np.PyArray_SimpleNewFromData(1, &N, t, ptr)
-    PyArray_ENABLEFLAGS(arr, np.NPY_OWNDATA)
+    PyArray_ENABLEFLAGS(arr, np.NPY_ARRAY_OWNDATA)
     return arr
 
 cpdef np.ndarray[np.int64_t, ndim=1] primes(int64_t a, int64_t b = 0):
